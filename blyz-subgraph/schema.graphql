@@ -1,0 +1,94 @@
+type AddPairToken @entity(immutable: true) {
+  id: Bytes!
+  newPairToken: Bytes! # address
+  support: Boolean! # bool
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type FallbackCalled @entity(immutable: true) {
+  id: Bytes!
+  sender: Bytes! # address
+  amount: BigInt! # uint256
+  data: Bytes! # bytes
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type FeesClaimed @entity(immutable: true) {
+  id: Bytes!
+  recipient: Bytes! # address
+  tokenId: BigInt! # uint256
+  amount0: BigInt! # uint256
+  amount1: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type FeesCollected @entity(immutable: true) {
+  id: Bytes!
+  tokenId: BigInt! # uint256
+  creatorFee0: BigInt! # uint256
+  creatorFee1: BigInt! # uint256
+  protocolFee0: BigInt! # uint256
+  protocolFee1: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type OwnershipTransferred @entity(immutable: true) {
+  id: Bytes!
+  previousOwner: Bytes! # address
+  newOwner: Bytes! # address
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type Received @entity(immutable: true) {
+  id: Bytes!
+  param0: Bytes! # address
+  param1: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type SetBaseTokenURI @entity(immutable: true) {
+  id: Bytes!
+  newBaseTokenURI: String! # string
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type SetDeprecated @entity(immutable: true) {
+  id: Bytes!
+  deprecated: Boolean! # bool
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type SetLaunchFee @entity(immutable: true) {
+  id: Bytes!
+  newLaunchFee: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type TokenLaunched @entity(immutable: true) {
+  id: Bytes!
+  token: Bytes! # address
+  creator: Bytes! # address
+  poolId: Bytes! # bytes32
+  tokenId: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}

@@ -1,0 +1,53 @@
+specVersion: 1.3.0
+indexerHints:
+  prune: auto
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum
+    name: FairLaunchFactoryV2
+    network: base-sepolia
+    source:
+      address: "0xfCA4A96066D1039676B48915901ba400197AB1a6"
+      abi: FairLaunchFactoryV2
+      startBlock: 33330676
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities:
+        - AddPairToken
+        - FallbackCalled
+        - FeesClaimed
+        - FeesCollected
+        - OwnershipTransferred
+        - Received
+        - SetBaseTokenURI
+        - SetDeprecated
+        - SetLaunchFee
+        - TokenLaunched
+      abis:
+        - name: FairLaunchFactoryV2
+          file: ./abis/FairLaunchFactoryV2.json
+      eventHandlers:
+        - event: AddPairToken(indexed address,bool)
+          handler: handleAddPairToken
+        - event: FallbackCalled(address,uint256,bytes)
+          handler: handleFallbackCalled
+        - event: FeesClaimed(indexed address,indexed uint256,uint256,uint256)
+          handler: handleFeesClaimed
+        - event: FeesCollected(indexed uint256,uint256,uint256,uint256,uint256)
+          handler: handleFeesCollected
+        - event: OwnershipTransferred(indexed address,indexed address)
+          handler: handleOwnershipTransferred
+        - event: Received(address,uint256)
+          handler: handleReceived
+        - event: SetBaseTokenURI(string)
+          handler: handleSetBaseTokenURI
+        - event: SetDeprecated(bool)
+          handler: handleSetDeprecated
+        - event: SetLaunchFee(uint256)
+          handler: handleSetLaunchFee
+        - event: TokenLaunched(address,address,bytes32,uint256)
+          handler: handleTokenLaunched
+      file: ./src/fair-launch-factory-v-2.ts
