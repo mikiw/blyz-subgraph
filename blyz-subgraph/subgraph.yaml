@@ -6,11 +6,11 @@ schema:
 dataSources:
   - kind: ethereum
     name: FairLaunchFactoryV2
-    network: base-sepolia
+    network: base
     source:
-      address: "0xfCA4A96066D1039676B48915901ba400197AB1a6"
+      address: "0x788DDE59966CCDe6869748D9992386d2d4cd9977"
       abi: FairLaunchFactoryV2
-      startBlock: 33330676
+      startBlock: 32285465
     mapping:
       kind: ethereum/events
       apiVersion: 0.0.9

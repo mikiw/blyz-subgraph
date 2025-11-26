@@ -1,8 +1,8 @@
 {
-  "base-sepolia": {
+  "base": {
     "FairLaunchFactoryV2": {
-      "address": "0xfCA4A96066D1039676B48915901ba400197AB1a6",
-      "startBlock": 33330676
+      "address": "0x788DDE59966CCDe6869748D9992386d2d4cd9977",
+      "startBlock": 32285465
     }
   }
 }

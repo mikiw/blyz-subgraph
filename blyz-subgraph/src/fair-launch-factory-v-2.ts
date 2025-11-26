@@ -1,3 +1,4 @@
+import { ethereum, log } from "@graphprotocol/graph-ts"
 import {
   AddPairToken as AddPairTokenEvent,
   FallbackCalled as FallbackCalledEvent,
@@ -102,11 +103,40 @@ export function handleOwnershipTransferred(
 }
 
 export function handleReceived(event: ReceivedEvent): void {
+  // Some live events are malformed (param0 not an address), so guard before casting
+  if (event.parameters.length < 2) {
+    log.warning("Received event missing parameters, skipping tx {}", [
+      event.transaction.hash.toHexString()
+    ])
+    return
+  }
+
+  let senderValue = event.parameters[0].value
+  let amountValue = event.parameters[1].value
+
+  if (senderValue.kind != ethereum.ValueKind.ADDRESS) {
+    log.warning("Received event param0 is not an address, skipping tx {}", [
+      event.transaction.hash.toHexString()
+    ])
+    return
+  }
+
+  // param1 should be numeric (amount)
+  if (
+    amountValue.kind != ethereum.ValueKind.UINT &&
+    amountValue.kind != ethereum.ValueKind.INT
+  ) {
+    log.warning("Received event param1 is not a uint, skipping tx {}", [
+      event.transaction.hash.toHexString()
+    ])
+    return
+  }
+
   let entity = new Received(
     event.transaction.hash.concatI32(event.logIndex.toI32())
   )
-  entity.param0 = event.params.param0
-  entity.param1 = event.params.param1
+  entity.param0 = senderValue.toAddress()
+  entity.param1 = amountValue.toBigInt()
 
   entity.blockNumber = event.block.number
   entity.blockTimestamp = event.block.timestamp
