@@ -8,9 +8,9 @@ dataSources:
     name: FairLaunchFactoryV2
     network: base
     source:
-      address: "0x788DDE59966CCDe6869748D9992386d2d4cd9977"
+      address: "0x3B9dFa40bea19f24f97d0c20fB85ea15bBE12330"
       abi: FairLaunchFactoryV2
-      startBlock: 32285465
+      startBlock: 34364302
     mapping:
       kind: ethereum/events
       apiVersion: 0.0.9
